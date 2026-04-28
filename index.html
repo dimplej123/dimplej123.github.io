@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimple Rani — Computational Materials Physicist</title>
+<meta name="description" content="PhD candidate in computational materials science. First-principles modeling of magnetic and electronic properties, chiral magnetism, and spin–orbit coupling.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f5f1e8;
+  --paper-deep: #ebe5d4;
+  --ink: #1a1612;
+  --ink-soft: #423a2e;
+  --ink-mute: #6b5f4f;
+  --rule: #c9bfa5;
+  --accent: #8a2a1c;        /* oxblood */
+  --accent-soft: #b94a36;
+  --gold: #a68545;
+  --serif: 'EB Garamond', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--serif);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 18px;
+  font-feature-settings: "kern", "liga", "onum";
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(166, 133, 69, 0.06), transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(138, 42, 28, 0.04), transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: multiply;
+}
+
+main, header, nav, footer { position: relative; z-index: 3; }
+
+/* ============ TOP BAR ============ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  backdrop-filter: blur(6px);
+  background-color: rgba(245, 241, 232, 0.92);
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 32px;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brand .mark {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translateY(-2px);
+}
+
+.brand em {
+  font-style: italic;
+  color: var(--ink-mute);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.topnav {
+  display: flex;
+  gap: 28px;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.2s;
+}
+
+.topnav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.topnav a:hover { color: var(--accent); }
+.topnav a:hover::after { width: 100%; }
+
+@media (max-width: 760px) {
+  .topnav { display: none; }
+  .topbar-inner { padding: 12px 24px; }
+}
+
+/* ============ HERO ============ */
+.hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 40px 60px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 80px;
+  align-items: start;
+  position: relative;
+}
+
+.hero::before {
+  content: "MMXXVI";
+  position: absolute;
+  top: 84px;
+  right: 40px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--ink-mute);
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+.hero h1 .first {
+  display: block;
+}
+
+.hero h1 .last {
+  display: block;
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.hero-tagline {
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+.hero-tagline strong {
+  font-weight: 600;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 36px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 44px;
+}
+
+.hero-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-meta span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-mute);
+}
+
+.hero-meta a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.hero-meta a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.25s;
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* portrait card */
+.portrait-card {
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  padding: 28px;
+  position: relative;
+  font-family: var(--sans);
+}
+
+.portrait-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+.portrait-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--ink);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.02) saturate(0.92);
+}
+
+.portrait-corner {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--paper);
+  background: rgba(26, 22, 18, 0.72);
+  padding: 4px 8px;
+  backdrop-filter: blur(2px);
+}
+.portrait-corner.tl { top: 10px; left: 10px; }
+.portrait-corner.br { bottom: 10px; right: 10px; }
+
+.portrait-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.portrait-card .role {
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+.portrait-stats {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.portrait-stats .stat {
+  font-family: var(--serif);
+}
+
+.portrait-stats .stat .num {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent);
+  display: block;
+}
+
+.portrait-stats .stat .lbl {
+  font-family: var(--sans);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
+  margin-top: 6px;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 48px; padding: 60px 24px 40px; }
+  .hero::before { display: none; }
+}
+
+/* ============ SECTION CHROME ============ */
+section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 88px 40px;
+  position: relative;
+}
+
+@media (max-width: 760px) {
+  section { padding: 56px 24px; }
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 48px;
+  margin-bottom: 56px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+  align-items: end;
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+}
+
+.section-num strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent);
+  margin-top: 8px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.section-title em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.section-sub {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-mute);
+  margin-top: 14px;
+  max-width: 64ch;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .section-head { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* ============ ABOUT / RESEARCH AREAS ============ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.about-prose p {
+  font-size: 19px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  color: var(--ink-soft);
+}
+
+.about-prose p:first-child::first-letter {
+  font-family: var(--serif);
+  font-size: 72px;
+  font-weight: 500;
+  float: left;
+  line-height: 0.85;
+  margin: 8px 12px 0 0;
+  color: var(--accent);
+}
+
+.research-areas {
+  background: var(--paper-deep);
+  padding: 36px;
+  border-left: 3px solid var(--accent);
+}
+
+.research-areas h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 24px;
+}
+
+.research-areas ul {
+  list-style: none;
+}
+
+.research-areas li {
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--rule);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.research-areas li:last-child { border-bottom: none; }
+
+.research-areas li::before {
+  content: "—";
+  color: var(--accent);
+  flex-shrink: 0;
+  font-family: var(--serif);
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ============ PUBLICATIONS ============ */
+.pub-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 32px;
+  font-family: var(--sans);
+  border-bottom: 1px solid var(--rule);
+}
+
+.pub-tab {
+  padding: 12px 22px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: -1px;
+}
+
+.pub-tab:hover { color: var(--ink); }
+.pub-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.pub-list { list-style: none; }
+
+.pub-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 28px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+  transition: padding 0.2s;
+}
+
+.pub-item:hover { padding-left: 12px; }
+.pub-item:last-child { border-bottom: none; }
+
+.pub-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.08em;
+  padding-top: 4px;
+}
+
+.pub-content h4 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+.pub-content h4 em {
+  font-style: italic;
+}
+
+.pub-authors {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.pub-authors strong {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 1px dotted var(--accent);
+}
+
+.pub-venue {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.pub-venue .vol {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pub-action {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  padding-top: 4px;
+}
+
+.pub-doi {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  padding: 6px 12px;
+  transition: all 0.2s;
+}
+
+.pub-doi:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.pub-status {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding: 4px 10px;
+  background: var(--paper-deep);
+}
+
+.pub-status.review { color: var(--gold); }
+.pub-status.prep { color: var(--ink-mute); }
+
+@media (max-width: 760px) {
+  .pub-item { grid-template-columns: 1fr; gap: 12px; }
+  .pub-num { padding-top: 0; }
+  .pub-action { flex-direction: row; align-items: center; }
+}
+
+/* ============ EXPERIENCE / TIMELINE ============ */
+.timeline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.tl-col h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tl-col {
+  padding: 0 32px;
+}
+
+.tl-col:first-child { padding-left: 0; border-right: 1px solid var(--rule); }
+.tl-col:last-child { padding-right: 0; }
+
+.tl-item {
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.tl-item .when {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.tl-item .what {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.tl-item .where {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.tl-item .desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .timeline { grid-template-columns: 1fr; }
+  .tl-col:first-child { padding: 0 0 32px 0; border-right: none; border-bottom: 1px solid var(--rule); margin-bottom: 32px; }
+  .tl-col:last-child { padding: 0; }
+}
+
+/* ============ HONORS / CONFERENCES ============ */
+.honors-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+}
+
+.honors-list { list-style: none; }
+
+.honor {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.honor:last-child { border-bottom: none; }
+
+.honor .yr {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.honor .name {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.honor .name em {
+  display: block;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-style: normal;
+  color: var(--ink-mute);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.honor .badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.confs h3, .honors h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 22px;
+}
+
+.conf-list { list-style: none; }
+.conf {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--rule);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.conf:last-child { border-bottom: none; }
+
+.conf .title {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.conf .title em {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink-mute);
+  display: block;
+  margin-top: 2px;
+}
+.conf .role {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) { .honors-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* ============ SKILLS ============ */
+.skills-board {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+}
+
+.skill-cat {
+  padding: 28px 32px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  transition: background 0.2s;
+}
+
+.skill-cat:hover { background: var(--paper-deep); }
+
+.skill-cat:nth-child(2n) { border-right: none; }
+.skill-cat:nth-last-child(-n+2) { border-bottom: none; }
+
+.skill-cat h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-cat h4::before {
+  content: "▪";
+  color: var(--accent);
+}
+
+.skill-cat .items {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.skill-cat .items span {
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.skill-cat .items span:not(:last-child)::after {
+  content: " · ";
+  color: var(--accent);
+  margin-left: 4px;
+}
+
+@media (max-width: 760px) {
+  .skills-board { grid-template-columns: 1fr; }
+  .skill-cat { border-right: none !important; }
+  .skill-cat:nth-last-child(2) { border-bottom: 1px solid var(--rule); }
+}
+
+/* ============ CONTACT ============ */
+.contact-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-msg h2 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.contact-msg h2 em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.contact-msg p {
+  font-size: 18px;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+  max-width: 50ch;
+}
+
+.contact-detail {
+  font-family: var(--sans);
+}
+
+.contact-detail .row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  gap: 20px;
+  align-items: baseline;
+}
+
+.contact-detail .lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.contact-detail .val {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.contact-detail .val a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+  transition: color 0.2s;
+}
+.contact-detail .val a:hover { color: var(--accent); }
+
+.references {
+  margin-top: 60px;
+}
+
+.references h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.ref {
+  background: var(--paper-deep);
+  padding: 22px 24px;
+  border-top: 2px solid var(--accent);
+}
+
+.ref .name {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ref .title {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-mute);
+  font-style: italic;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.ref .email {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  display: block;
+  word-break: break-all;
+}
+
+.ref .email:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .contact-block { grid-template-columns: 1fr; gap: 40px; }
+  .ref-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ FOOTER ============ */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 40px 40px 32px;
+  margin-top: 60px;
+  background: var(--paper-deep);
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-inner .colophon {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-mute);
+  font-size: 14px;
+}
+
+.footer-inner .meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="mark"></span>
+      Dimple Rani <em>· Computational Materials Physicist</em>
+    </div>
+    <nav class="topnav">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#honors">Honors</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<main>
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Seeking Postdoctoral Position · 2026</div>
+    <h1>
+      <span class="first">Dimple</span>
+      <span class="last">Rani.</span>
+    </h1>
+    <p class="hero-tagline">
+      PhD candidate in computational materials science, working at the intersection of <strong>first-principles theory</strong>, chiral magnetism, and predictive design of low-dimensional quantum materials. Focus on <strong>spin–orbit coupling, Dzyaloshinskii–Moriya interactions, and dielectric-dependent hybrid functionals</strong>.
+    </p>
+
+    <div class="hero-meta">
+      <div>
+        <span>Affiliation</span>
+        NISER Bhubaneswar
+      </div>
+      <div>
+        <span>Advisor</span>
+        Prof. Prasanjit Samal
+      </div>
+      <div>
+        <span>Defense</span>
+        Expected June 2026
+      </div>
+      <div>
+        <span>Email</span>
+        <a href="mailto:dimple.rani@niser.ac.in">dimple.rani@niser.ac.in</a>
+      </div>
+      <div>
+        <span>Scholar</span>
+        <a href="https://scholar.google.com/citations?user=QfzahxMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#publications" class="btn btn-primary">
+        View Publications <span class="btn-arrow">→</span>
+      </a>
+      <a href="#contact" class="btn btn-ghost">
+        Get in Touch <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <aside class="portrait-card">
+    <div class="portrait-photo">
+      <img src="dimple.jpg" alt="Dimple Rani" />
+      <span class="portrait-corner tl">EST · 2021</span>
+      <span class="portrait-corner br">PhD CANDIDATE</span>
+    </div>
+    <h3>Dimple Rani</h3>
+    <p class="role">Doctoral Researcher,<br>School of Physical Sciences · NISER</p>
+    <div class="portrait-stats">
+      <div class="stat">
+        <span class="num">8</span>
+        <span class="lbl">Published Papers</span>
+      </div>
+      <div class="stat">
+        <span class="num">5</span>
+        <span class="lbl">In Review / Prep</span>
+      </div>
+      <div class="stat">
+        <span class="num">11+</span>
+        <span class="lbl">Conferences</span>
+      </div>
+      <div class="stat">
+        <span class="num">8</span>
+        <span class="lbl">Honors & Awards</span>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ ABOUT / RESEARCH ============ -->
+<section id="research">
+  <div class="section-head">
+    <div class="section-num">
+      Section
+      <strong>I.</strong>
+    </div>
+    <div>
+      <h2 class="section-title">Research <em>statement.</em></h2>
+      <p class="section-sub">A summary of ongoing scientific interests, methodological strengths, and areas of active investigation.</p>
+    </div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-prose">
+      <p>My research uses first-principles methods to probe the microscopic origins of magnetism, chirality, and electronic structure in two-dimensional and quantum materials. I am especially interested in how symmetry breaking, spin–orbit coupling, and electron correlation conspire to produce non-trivial spin textures — skyrmions, Rashba states, and Dzyaloshinskii–Moriya interactions — that may form the basis of next-generation spintronic devices.</p>
+
+      <p>Methodologically, I work across the full computational stack: density functional theory, dielectric-dependent hybrid functionals as a starting point for <em>GW</em> and BSE, Wannier-based tight-binding models, and atomistic Monte Carlo / micromagnetic simulations. I view the connection from electrons to phase diagrams as a single, continuous workflow.</p>
+
+      <p>I am presently seeking a <strong><em>postdoctoral position</em></strong> where I can extend this work toward predictive design of magnetic and topological materials, with strong interest in groups bridging electronic structure theory, machine learning, and experimental collaboration.</p>
+    </div>
+
+    <div class="research-areas">
+      <h3>Areas of Active Work</h3>
+      <ul>
+        <li>Spin–orbit-driven magnetism &amp; chiral interactions (DMI)</li>
+        <li>Skyrmion physics &amp; topological spin textures</li>
+        <li>Magnetic phase diagrams via Monte Carlo simulation</li>
+        <li>Wannier-based tight-binding &amp; model Hamiltonians</li>
+        <li>Rashba physics &amp; interfacial SOC</li>
+        <li>Berry curvature, anomalous &amp; topological Hall effects</li>
+        <li>Thermoelectric &amp; electron–phonon transport</li>
+        <li>Dielectric-dependent hybrid (DDH) functionals beyond DFT</li>
+        <li>Quasiparticle band structures &amp; excitonic effects</li>
+        <li>Machine learning for materials discovery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications">
+  <div class="section-head">
+    <div class="section-num">
+      Section
+      <strong>II.</strong>
+    </div>
+    <div>
+      <h2 class="section-title">Selected <em>publications.</em></h2>
+      <p class="section-sub">Peer-reviewed work in <em>Phys. Rev. B</em>, <em>J. Chem. Phys.</em>, <em>J. Phys. Chem. C</em>, <em>J. Phys.: Condens. Matter</em>, and <em>ACS Applied Nano Materials</em>. Names in oxblood indicate first-author contributions.</p>
+    </div>
+  </div>
+
+  <div class="pub-tabs">
+    <button class="pub-tab active" data-tab="published">Published (8)</button>
+    <button class="pub-tab" data-tab="review">Under Review &amp; In Prep (5)</button>
+  </div>
+
+  <ul class="pub-list" id="pub-published">
+    <li class="pub-item">
+      <div class="pub-num">01 / 2025</div>
+      <div class="pub-content">
+        <h4>Strain- and correlation-tuned magnetic anisotropy and Dzyaloshinskii–Moriya interaction in two-dimensional <em>D<sub>3h</sub></em> FeTe<sub>2</sub></h4>
+        <div class="pub-authors"><strong>D. Rani</strong>, B. R. K. Nanda, P. Samal</div>
+        <div class="pub-venue"><span class="vol">Phys. Rev. B</span> 112, 174401 <span class="vol">(2025)</span></div>
+      </div>
+      <div class="pub-action">
+        <a class="pub-doi" href="https://doi.org/10.1103/PhysRevB.112.174401" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">02 / 2026</div>
+      <div class="pub-content">
+        <h4>Activating Dzyaloshinskii–Moriya interactions in two-dimensional Ti<sub>2</sub>Si through selective heavy-atom incorporation for chiral spintronic nanodevices</h4>
+        <div class="pub-authors"><strong>D. Rani</strong>, G. Panda, S. Jana, P. Samal</div>
+        <div class="pub-venue"><span class="vol">ACS Appl. Nano Mater.</span> <span class="vol">(2026)</span></div>
+      </div>
+      <div class="pub-action">
+        <a class="pub-doi" href="https://pubs.acs.org/journal/aanmf6" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">03 / 2025</div>
+      <div class="pub-content">
+        <h4>Thermoelectric characteristics of silver-based chalcopyrite semiconductors: an <em>ab initio</em> study based on the nonempirical range-separated dielectric-dependent hybrid</h4>
+        <div class="pub-authors"><strong>D. Rani</strong>, S. Jana, M. K. Niranjan, P. Samal</div>
+        <div class="pub-venue"><span class="vol">J. Phys. Chem. C</span> 129, 3784–3797 <span class="vol">(2025)</span></div>
+      </div>
+      <div class="pub-action">
+        <a class="pub-doi" href="https://pubs.acs.org/doi/10.1021/acs.jpcc.4c07157" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">04 / 2024</div>
+      <div class="pub-content">
+        <h4>Accurate band gaps and optical spectra of chalcopyrite semiconductors using dielectric-dependent hybrid functionals</h4>
+        <div class="pub-authors">A. Ghosh, S. Jana, <strong>D. Rani</strong>, et al.</div>
+        <div class="pub-venue"><span class="vol">Phys. Rev. B</span> 109, 045133 <span class="vol">(2024)</span></div>
+      </div>
+      <div class="pub-action">
+        <a class="pub-doi" href="https://doi.org/10.1103/PhysRevB.109.045133" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">05 / 2025</div>
+      <div class="pub-content">
+        <h4>Dielectric-dependent hybrid functional as a starting point for <em>G<sub>0</sub>W<sub>0</sub></em> calculations</h4>
+        <div class="pub-authors">S. Jana, A. Ghosh, <strong>D. Rani</strong>, et al.</div>
+        <div class="pub-venue"><span class="vol">J. Chem. Phys.</span> 162, 064104 <span class="vol">(2025)</span></div>
+      </div>
+      <div class="pub-action">
+        <a class="pub-doi" href="https://doi.org/10.1063/5.0245024" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">06 / 2025</div>
+      <div class="pub-content">
+        <h4>Excited-state properties of two-dimensional materials using a dielectric-dependent hybrid functional</h4>
+        <div class="pub-authors">A. Ghosh, S. Jana, <strong>D. Rani</strong>, et al.</div>
+        <div class="pub-venue"><span class="vol">Phys. Rev. B</span> 112, 045128 <span class="vol">(2025)</span></div>
+      </div>
+      <div class="pub-action">
+        <a class="pub-doi" href="https://doi.org/10.1103/PhysRevB.112.045128" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">07 / 2026</div>
+      <div class="pub-content">
+        <h4>Surface and interfacial properties from dielectric-dependent hybrid functionals</h4>
+        <div class="pub-authors">A. Ghosh, S. Jana, <strong>D. Rani</strong>, et al.</div>
+        <div class="pub-venue"><span class="vol">Phys. Rev. B</span> 113, 085122 <span class="vol">(2026)</span></div>
+      </div>
+      <div class="pub-action">
+        <a class="pub-doi" href="https://doi.org/10.1103/PhysRevB.113.085122" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">08 / 2024</div>
+      <div class="pub-content">
+        <h4>First-principles study of structural and electronic properties of chalcopyrite semiconductors</h4>
+        <div class="pub-authors"><strong>D. Rani</strong>, S. Jana, et al.</div>
+        <div class="pub-venue"><span class="vol">J. Phys.: Condens. Matter</span> 36, 165502 <span class="vol">(2024)</span></div>
+      </div>
+      <div class="pub-action">
+        <a class="pub-doi" href="https://doi.org/10.1088/1361-648X/ad1f4c" target="_blank" rel="noopener">DOI ↗</a>
+      </div>
+    </li>
+  </ul>
+
+  <ul class="pub-list" id="pub-review" style="display:none">
+    <li class="pub-item">
+      <div class="pub-num">M / 01</div>
+      <div class="pub-content">
+        <h4>Spin Hall magnetoresistance in Pt / Cr<sub>2</sub>Ge<sub>2</sub>Te<sub>6</sub> heterostructure</h4>
+        <div class="pub-authors">G. Ghorai, <strong>D. Rani</strong>, S. Jana, P. Samal, P. K. Sahoo</div>
+        <div class="pub-venue"><span class="vol">Manuscript</span>, 2026</div>
+      </div>
+      <div class="pub-action">
+        <span class="pub-status review">Under Review</span>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">M / 02</div>
+      <div class="pub-content">
+        <h4>Exploring skyrmion formation in FeTe<sub>2</sub> / Pt(111) van der Waals heterostructure</h4>
+        <div class="pub-authors"><strong>D. Rani</strong>, B. R. K. Nanda, P. Samal</div>
+        <div class="pub-venue"><span class="vol">Manuscript</span>, 2026</div>
+      </div>
+      <div class="pub-action">
+        <span class="pub-status review">Under Review</span>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">M / 03</div>
+      <div class="pub-content">
+        <h4>Rashba-induced topological properties in two-dimensional Janus monolayers</h4>
+        <div class="pub-authors"><strong>D. Rani</strong>, R. Badhai, G. Panda, S. Jana, P. Samal</div>
+        <div class="pub-venue"><span class="vol">Manuscript</span>, 2026</div>
+      </div>
+      <div class="pub-action">
+        <span class="pub-status prep">To Submit</span>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">M / 04</div>
+      <div class="pub-content">
+        <h4>Tight-binding Hamiltonian of CrBr<sub>3</sub> using a dielectric-dependent hybrid approach</h4>
+        <div class="pub-authors"><strong>D. Rani</strong>, R. R. Badhai, G. Panda, S. Jana, P. Samal</div>
+        <div class="pub-venue"><span class="vol">Manuscript</span>, 2026</div>
+      </div>
+      <div class="pub-action">
+        <span class="pub-status prep">In Preparation</span>
+      </div>
+    </li>
+
+    <li class="pub-item">
+      <div class="pub-num">M / 05</div>
+      <div class="pub-content">
+        <h4>Coexisting spin textures and altermagnetism in two-dimensional transition metal dichalcogenides</h4>
+        <div class="pub-authors">J. Sharma, <strong>D. Rani</strong>, P. Samal</div>
+        <div class="pub-venue"><span class="vol">Manuscript</span>, 2026</div>
+      </div>
+      <div class="pub-action">
+        <span class="pub-status prep">In Preparation</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="section-head">
+    <div class="section-num">
+      Section
+      <strong>III.</strong>
+    </div>
+    <div>
+      <h2 class="section-title">Education &amp; <em>experience.</em></h2>
+      <p class="section-sub">Doctoral training, research visits, and teaching across leading Indian institutions.</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-col">
+      <h3>Education &amp; Research</h3>
+
+      <div class="tl-item">
+        <div class="when">2021 — JUN 2026 (expected)</div>
+        <div class="what">Ph.D., Physics</div>
+        <div class="where">National Institute of Science Education and Research (NISER), Bhubaneswar</div>
+        <div class="desc">Advisor: Prof. Prasanjit Samal. Thesis on first-principles modeling of magnetism, chirality, and spin–orbit coupling in 2D materials.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">MAR 2024 — FEB 2025</div>
+        <div class="what">Visiting Researcher</div>
+        <div class="where">IIT Madras, Chennai · Advisor: Prof. B. R. K. Nanda</div>
+        <div class="desc">DMI, chirality, and skyrmion stability in 2D magnets.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">PRE-PHD</div>
+        <div class="what">Project Assistant</div>
+        <div class="where">IIT Bhubaneswar · Punjabi University Patiala</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">M.SC. · B.SC.</div>
+        <div class="what">Punjabi University Patiala</div>
+        <div class="where">M.Sc. Physics &amp; B.Sc. (Physics, Mathematics, Chemistry)</div>
+      </div>
+    </div>
+
+    <div class="tl-col">
+      <h3>Teaching &amp; Collaboration</h3>
+
+      <div class="tl-item">
+        <div class="when">2022 — 2023 · NISER</div>
+        <div class="what">Teaching Assistant, M.Sc. Programme</div>
+        <div class="where">Condensed Matter Physics Laboratory · Atomic &amp; Molecular Physics · Computational Physics</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">2018 — 2019</div>
+        <div class="what">Teaching Instructor</div>
+        <div class="where">Enlighted College, Jhunir — Condensed Matter Physics</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">ONGOING</div>
+        <div class="what">Experimental Collaboration · Prof. K. Senapati (NISER)</div>
+        <div class="where">DFT studies of Josephson junctions with strong spin–orbit coupling.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">ONGOING</div>
+        <div class="what">Experimental Collaboration · Prof. P. K. Sahoo (NISER)</div>
+        <div class="where">Pt-induced proximity effects in Cu<sub>2</sub>Ge<sub>2</sub>Te<sub>6</sub>/Pt heterostructures.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="when">ACADEMIC SERVICE</div>
+        <div class="what">Disciplinary Committee Member, NISER</div>
+        <div class="where">Hostel Representative (PhD) · Hostel Secretary (M.Sc., Punjabi University)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HONORS / CONFERENCES ============ -->
+<section id="honors">
+  <div class="section-head">
+    <div class="section-num">
+      Section
+      <strong>IV.</strong>
+    </div>
+    <div>
+      <h2 class="section-title">Honors &amp; <em>conferences.</em></h2>
+      <p class="section-sub">Competitive fellowships, travel grants, and invited talks across India, Europe, and the US.</p>
+    </div>
+  </div>
+
+  <div class="honors-grid">
+    <div class="honors">
+      <h3>Awards &amp; Fellowships</h3>
+      <ul class="honors-list">
+        <li class="honor">
+          <div class="yr">2025</div>
+          <div class="name">MARVEL Fellowship · PSI–K, Switzerland<em>Selected among 8 participants worldwide</em></div>
+          <div class="badge">★ Honors</div>
+        </li>
+        <li class="honor">
+          <div class="yr">2026</div>
+          <div class="name">HBNI Travel Support · APS March Meeting<em>Denver, USA</em></div>
+          <div class="badge">Travel</div>
+        </li>
+        <li class="honor">
+          <div class="yr">2024</div>
+          <div class="name">SERB–DST Travel Grant · DFT 2024<em>Paris, France</em></div>
+          <div class="badge">Travel</div>
+        </li>
+        <li class="honor">
+          <div class="yr">2026</div>
+          <div class="name">Fully funded participation · ICTP Schools<em>Two schools, 2026</em></div>
+          <div class="badge">★ Honors</div>
+        </li>
+        <li class="honor">
+          <div class="yr">2021</div>
+          <div class="name">Department of Atomic Energy (DAE) PhD Fellowship</div>
+          <div class="badge">Fellowship</div>
+        </li>
+        <li class="honor">
+          <div class="yr">2020</div>
+          <div class="name">CSIR–NET JRF<em>All India Rank 248</em></div>
+          <div class="badge">National</div>
+        </li>
+        <li class="honor">
+          <div class="yr">2021</div>
+          <div class="name">GATE<em>All India Rank 258</em></div>
+          <div class="badge">National</div>
+        </li>
+        <li class="honor">
+          <div class="yr">2021</div>
+          <div class="name">JEST<em>All India Rank 435</em></div>
+          <div class="badge">National</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="confs">
+      <h3>Selected Conferences &amp; Workshops</h3>
+      <ul class="conf-list">
+        <li class="conf">
+          <div class="title">APS Global Physics March Meeting<em>Denver, USA · 2026</em></div>
+          <div class="role">Oral</div>
+        </li>
+        <li class="conf">
+          <div class="title">PSI-K Conference<em>EPFL Lausanne, Switzerland · 2025</em></div>
+          <div class="role">Poster</div>
+        </li>
+        <li class="conf">
+          <div class="title">Apali PSI-K Conference<em>IISER Pune, India · 2025</em></div>
+          <div class="role">Poster</div>
+        </li>
+        <li class="conf">
+          <div class="title">MRSI AGM &amp; Indian Materials Conclave<em>NISER Bhubaneswar · 2025</em></div>
+          <div class="role">Poster</div>
+        </li>
+        <li class="conf">
+          <div class="title">EESTER<em>IIT Madras · 2025</em></div>
+          <div class="role">Poster</div>
+        </li>
+        <li class="conf">
+          <div class="title">DFT-2024<em>PSL University, Paris · 2024</em></div>
+          <div class="role">Poster</div>
+        </li>
+        <li class="conf">
+          <div class="title">QMAT Conference<em>NISER Bhubaneswar · 2023</em></div>
+          <div class="role">Poster</div>
+        </li>
+        <li class="conf">
+          <div class="title">Namma PSI-K Conference<em>Bengaluru · 2023</em></div>
+          <div class="role">Poster</div>
+        </li>
+        <li class="conf">
+          <div class="title">Physics of Quantum Matter School<em>NISER · 2023</em></div>
+          <div class="role">Volunteer</div>
+        </li>
+        <li class="conf">
+          <div class="title">APCTP–IACS–SNBNCBS Workshop<em>Kolkata · 2022</em></div>
+          <div class="role">Attended</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="section-head">
+    <div class="section-num">
+      Section
+      <strong>V.</strong>
+    </div>
+    <div>
+      <h2 class="section-title">Technical <em>toolkit.</em></h2>
+      <p class="section-sub">Codes, languages, and environments used in day-to-day research workflows.</p>
+    </div>
+  </div>
+
+  <div class="skills-board">
+    <div class="skill-cat">
+      <h4>Programming</h4>
+      <p class="items">
+        <span>Python</span><span>Fortran</span><span>C / C++</span><span>Java</span><span>Julia</span>
+      </p>
+    </div>
+    <div class="skill-cat">
+      <h4>Electronic Structure</h4>
+      <p class="items">
+        <span>VASP</span><span>Quantum ESPRESSO</span><span>WIEN2k</span><span>FHI-aims</span><span>SIESTA</span><span>DFTpy</span>
+      </p>
+    </div>
+    <div class="skill-cat">
+      <h4>Micromagnetics</h4>
+      <p class="items">
+        <span>JuMag</span><span>MuMax3</span><span>OOMMF</span><span>LLG dynamics</span>
+      </p>
+    </div>
+    <div class="skill-cat">
+      <h4>Data &amp; ML</h4>
+      <p class="items">
+        <span>NumPy</span><span>Pandas</span><span>SciPy</span><span>matplotlib</span><span>scikit-learn</span><span>TensorFlow</span><span>Keras</span>
+      </p>
+    </div>
+    <div class="skill-cat">
+      <h4>HPC &amp; Workflow</h4>
+      <p class="items">
+        <span>MPI</span><span>OpenMP</span><span>Slurm</span><span>Bash</span><span>AiiDA</span>
+      </p>
+    </div>
+    <div class="skill-cat">
+      <h4>Libraries &amp; Tools</h4>
+      <p class="items">
+        <span>ASE</span><span>Pymatgen</span><span>spglib</span><span>Wannier90</span><span>VESTA</span><span>Origin</span><span>Git</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="contact-block">
+    <div class="contact-msg">
+      <h2>Looking for <em>postdoctoral</em> opportunities, 2026.</h2>
+      <p>Particularly interested in groups working on first-principles magnetism, chiral &amp; topological materials, beyond-DFT methods, and machine-learning-driven materials design. Comfortable with both theory-only and theory–experiment collaborations.</p>
+    </div>
+
+    <div class="contact-detail">
+      <div class="row">
+        <div class="lbl">Email</div>
+        <div class="val"><a href="mailto:dimple.rani@niser.ac.in">dimple.rani@niser.ac.in</a></div>
+      </div>
+      <div class="row">
+        <div class="lbl">Phone</div>
+        <div class="val"><a href="tel:+919463016124">+91 94630 16124</a></div>
+      </div>
+      <div class="row">
+        <div class="lbl">Scholar</div>
+        <div class="val"><a href="https://scholar.google.com/citations?user=QfzahxMAAAAJ&hl=en" target="_blank" rel="noopener">scholar.google.com/citations?user=QfzahxMAAAAJ</a></div>
+      </div>
+      <div class="row">
+        <div class="lbl">Location</div>
+        <div class="val">NISER Bhubaneswar, Odisha, India</div>
+      </div>
+      <div class="row">
+        <div class="lbl">Languages</div>
+        <div class="val">English · Hindi · Punjabi</div>
+      </div>
+      <div class="row">
+        <div class="lbl">Availability</div>
+        <div class="val">From July 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="references">
+    <h3>Academic References — Available on Request</h3>
+    <div class="ref-grid">
+      <div class="ref">
+        <div class="name">Prof. Prasanjit Samal</div>
+        <div class="title">School of Physical Sciences, NISER Bhubaneswar · PhD Advisor</div>
+        <a href="mailto:psamal@niser.ac.in" class="email">psamal@niser.ac.in</a>
+      </div>
+      <div class="ref">
+        <div class="name">Prof. B. R. K. Nanda</div>
+        <div class="title">Department of Physics, IIT Madras · Visiting Research Advisor</div>
+        <a href="mailto:nandab@iitm.ac.in" class="email">nandab@iitm.ac.in</a>
+      </div>
+      <div class="ref">
+        <div class="name">Prof. Manish Kumar Niranjan</div>
+        <div class="title">Department of Physics, IIT Hyderabad</div>
+        <a href="mailto:manish@phy.iith.ac.in" class="email">manish@phy.iith.ac.in</a>
+      </div>
+      <div class="ref">
+        <div class="name">Prof. Subrata Jana</div>
+        <div class="title">Department of Quantum Mechanics, Nicolaus Copernicus University, Toruń</div>
+        <a href="mailto:subrata.jana@umk.pl" class="email">subrata.jana@umk.pl</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="colophon">© 2026 Dimple Rani · Set in EB Garamond &amp; IBM Plex.</div>
+    <div class="meta">Last updated · MMXXVI · Bhubaneswar</div>
+  </div>
+</footer>
+
+<script>
+// Tab switching for publications
+const tabs = document.querySelectorAll('.pub-tab');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.dataset.tab;
+    document.getElementById('pub-published').style.display = target === 'published' ? 'block' : 'none';
+    document.getElementById('pub-review').style.display    = target === 'review'    ? 'block' : 'none';
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('section, .pub-item, .tl-item, .honor, .ref, .skill-cat').forEach(el => {
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
